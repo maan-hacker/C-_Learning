@@ -329,3 +329,246 @@ void postorder(TreeNode<int>* treeNode) {
     }
 }
 */
+
+
+
+// 2. Custom Queue Class (matches enqueue, dequeue, and empty)
+template <class T>
+class Queue {
+private:
+    struct Node {
+        T data;
+        Node* next;
+        Node(T val) : data(val), next(NULL) {}
+    };
+    Node* front;
+    Node* rear;
+
+public:
+    Queue() {
+        front = NULL;
+        rear = NULL;
+    }
+
+    bool empty() {
+        return front == NULL;
+    }
+
+    void enqueue(T val) {
+        Node* newNode = new Node(val);
+        if (rear == NULL) {
+            front = rear = newNode;
+            return;
+        }
+        rear->next = newNode;
+        rear = newNode;
+    }
+
+    T dequeue() {
+        if (empty()) return NULL;
+        Node* temp = front;
+        T val = front->data;
+        front = front->next;
+        if (front == NULL) rear = NULL;
+        delete temp;
+        return val;
+    }
+};
+
+// 3. Level-order traversal function
+void levelorder(TreeNode<int>* treeNode)
+{
+    Queue<TreeNode<int>* > q;
+    if( treeNode == NULL ) return;
+    q.enqueue( treeNode);
+    while( !q.empty() ) 
+    {
+        treeNode = q.dequeue();
+        cout << *(treeNode->getInfo()) << " ";
+        if(treeNode->getLeft() != NULL )
+            q.enqueue( treeNode->getLeft());
+        if(treeNode->getRight() != NULL )
+            q.enqueue( treeNode->getRight());
+    }
+    cout << endl;
+}
+
+/*
+1.
+void levelorder(TreeNode<int>* treeNode) {
+    Queue<TreeNode<int>* > q;
+    if (treeNode == NULL) return;
+    q.enqueue (treeNode);
+    while (!q.empty()) {
+        treeNode = q.dequeue();
+        cout << *(treeNode->getInfo()) << " ";
+        if (treeNode->getLeft() != NULL )
+            q.enqueue( treeNode->getLeft());
+        if (treeNode->getRight() != NULL)
+            q.enqueue(treeNode->getRight());
+    }
+        
+    cout << endl;
+}
+
+2. 
+void levelorder(TreeNode<int>* treeNode) {
+    Queue<TreeNode<int>* > q ;
+    if (treeNode == NULL) return;
+    q.enqueue (treeNode);
+    while (!q.empty()) {
+        treeNode = q.dequeu();
+        cout << *(treeNode->getInfo()) << " ";
+        if (treeNode->getLeft()) != NULL )
+            q.enqueue(treeNode->getLeft());
+        if (treeNode->getRight() != NULL)
+            q.enqueue(treeNode->getRight());
+    }
+
+    cout << endl;
+}
+
+3.
+void levelorder(TreeNode<int>* treeNode) {
+    Queue<TreeNode<int>* > q;
+    if (treeNode == NULL) return;
+
+    q.enqueue(treeNode);
+
+    while(!q.empty()) {
+        treeNode = q.dequeue();
+        cout << *(treeNode->getInfo()) << " ";
+        if (treeNode->getLeft() != NULL)
+            q.enqueue(treeNode->getLeft());
+        if (treeNode->getRight() != NULL) 
+            q.enqueue(treeNode->getRight());
+    } 
+    cout << endl;
+}
+
+4.
+void levelorder(TreeNode<int>* treeNode) {
+    Queue<TreeNode<int>* > q;
+    if (treeNode == NULL) return;
+    q.enqueue(treeNode);
+
+    while (!q.empty()) {
+        treeNode = q.dequeue();
+        cout << *(treeNode->getInfo() << " ";
+        if (treeNode->getLeft() != NULL)
+            q.enqueue(treeNode->getLeft());
+        if (treeNode->getRight() != NULL)
+            q.enqueue(treeNode->getRight());
+    }
+        
+    cout << endl;
+}
+
+5. 
+void levelorder(TreeNode<int>* treeNode) {
+    Queue<TreeNode<int>* > q;
+    if (treeNode == NULL) return;
+    q.enqueue(treeNode);
+
+    while (!q.empty()) {
+        treeNode = q.dequeue();
+        cout << *(treeNode->getInfo()) << " ";
+        if (treeNode->getLeft() != NULL);
+            q.enqueue(treeNode->getLeft());
+        if (treeNode->getRight() != NULL);
+            q.enqueu(treeNode->getRight());
+    }
+
+    cout << endl;
+}
+
+6. 
+void levelorder(TreeNode<int>* treeNode) {
+    Queue<TreeNode<int>* > q;
+    if (treeNode == NULL) return;
+    q.enqueue(treeNode);
+
+    while(!q.empty()) {
+        treeNode = q.dequeue();
+        cout << *(treeNode->getInfo()) << " ";
+        if (treeNode->getLeft() != NULL)
+            q.enqueue(treeNode->getLeft());
+        if (treeNode->getRight() != NULL) 
+            q.enqueue(treeNode->getRight());
+    }
+    cout << endl;
+}
+
+7. 
+void levelorder(TreeNode<int>* treeNode) {
+    Queue<TreeNode<int>* > q;
+    if (treeNode == NULL) return;
+    q.enqueue(treeNode);
+
+    while (!q.empty()) {
+        treeNode = q.dequeue();
+        cout << *(treeNode->getInfo()) << " ";
+        if (treeNode->getLeft() != NULL) 
+            q.enqueue(treeNode->getLeft()) ;
+        if (treeNode->getRight() != NULL)
+            q.enqueue->getRight();
+    }
+
+    cout << endl;
+}
+
+8.
+
+void levelorder(TreeNode<int>* treeNode) {
+    Queue<TreeNode<int>* > q;
+    if (treeNode == NULL) return;
+    q.enqueue(treeNode);
+
+    while (!q.empty()) {
+        treeNode = q.dequeue();
+        cout << *(treeNode->getInfo()) << " ";
+        if (treeNode->getLeft() != NULL) 
+            q.enqueue(treeNode->getLeft())
+        if (treeNode->getRight() != NULL)
+            q.enqueue(treeNode->getRight()); 
+    }
+        
+    cout << endl;
+}
+
+9. 
+void levelorder(TreeNode<int>* treeNode) {
+    Queue<TreeNode<int>* > q;
+    if (treeNode == NULL) return;
+    q.enqueue(treeNode);
+
+    while (!q.empty()) {
+        treeNode = q.dequeue();
+        cout << *(treeNode->getLeft) << " ";
+        if (treeNode->getLeft() != NULL)
+            q.enqueue(treeNode-getLeft());
+        if (treeNode->getRight() != NULL)
+            q.enqueue(treeNode->getRight());
+    }
+
+    cout << endl;
+}
+
+10.
+void levelorder(TreeNode<int>* treeNode) {
+    Queue<TreeNode<int>* > q;
+    if (treeNode == NULL) return;
+    q.enqueue(treeNode);
+
+    while (!q.empty()) {
+        treeNode = q.dequeue();
+        cout << *(treeNode->getInfo()) << " ";
+        if (treeNode->getLeft() != NULL)
+            q.enqueue(treeNode->getLeft());
+        if (treeNode->getRight() != NULL) 
+            q.enqueue(treeNode->getRight());
+    }
+
+    cout << endl;
+}
+*/
