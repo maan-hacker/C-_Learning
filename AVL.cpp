@@ -107,4 +107,100 @@ Node* insert(Node* node, int key) {
 }
 
 // Find the node with minimum key
+Node* minValueNode(Node* node) {
+    Node* current = node;
+    while (current->left)
+        current = current->left;
+    return current;
+}
+
+
+// Delete a node from AVL Tree
+Node* deleteNode(Node* root, int key) {
+    if (!root) return root;
+
+    if (key < root->key)
+        root->left = deleteNode(root->left, key);
+    else if(key > root->key) 
+        root->right = deleteNode(root->right, key);
+    else {
+        // One or no Child
+        if (!root->left || !root->right) {
+            Node* temp = root->left ? root->left : root->right;
+
+            if (!temp) {    // No Child
+                temp = root;
+                root = NULL;    
+            } else {
+                *root = *temp; // Copy Contents
+            }
+            delete temp;
+        } else  {
+            // Node with two children
+            Node* temp = minValueNode(root->right);
+            root->key = temp->key;
+            root->right = deleteNode(root->right, temp->key);
+        }
+    }
+
+    if (!root) return root;
+
+    // Update height
+    root->height = 1 + max(height(root->left), height(root->right));
+
+    // Get balance factor
+    int balance = getBalance(root);
+
+    // Balance tree
+    if (balance > 1 && getBalance(root->left) >= 0) { // LL
+        root->left = leftRotate(root->left);
+        return rightRotate(root);    
+    }
+
+    if (balance < -1 && getBalance(root->right) <= 0) // RR
+        return leftRotate(root);
+
+    if (balance < -1 && getBalance(root->right) > 0) { // RL
+        root->right = rightRotate(root->right);
+        return leftRotate(root);    
+    }
+
+    return root;
+}
+
+// In-order traversal
+void inOrder(Node* root) {
+    if (root != NULL) {
+        inOrder(root->left);
+        cout << root->key << " ";
+        inOrder(root->right);
+    }
+}
+
+// Main program
+int main() {
+    Node* root = NULL;
+
+    // Insertion
+    root = insert(root, 10);
+    root = insert(root, 20);
+    root = insert(root, 30);
+    root = insert(root, 40);
+    root = insert(root, 50);
+    root = insert(root, 25);
+
+    cout << "In-order traversal of the AVL tree: ";
+    inOrder(root);
+    cout << endl;
+
+    // Deletion
+    root = deleteNode(root, 40);
+    cout << "After deleting 40: ";
+    inOrder(root);
+    cout << endl;
+
+    return 0;
+}
+
+
 
