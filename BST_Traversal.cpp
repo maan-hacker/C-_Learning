@@ -124,3 +124,105 @@ void preorder(TreeNode<int>* treeNode) {
     }
 }
 */
+
+void inorder(TreeNode<int>* treeNode)
+{
+    if( treeNode != NULL ) 
+    {
+        inorder(treeNode->getLeft());
+        cout << *(treeNode->getInfo())<<" ";
+        inorder(treeNode->getRight());
+    }
+}
+
+/*
+1. 
+void inorder(TreeNode<int>* treeNode) {
+    if (treeNode != NULL) {
+        inorder(treeNode->getLeft());
+        cout << *(treeNode->getInfo()) << " ";
+        inorder(treeNode->getRight());
+    }
+}
+
+2. 
+void inorder(TreeNode<int>* treeNode) {
+    if (treeNode != NULL) {
+        inorder(treeNode->getLeft());
+        cout << *(treeNode->getInfo()) << " ";
+        inorder(treeNode->getRight());
+    }
+}
+
+3. 
+void inorder(TreeNode<int>* treeNode) {
+    if (treeNode != NULL) {
+        inorder(treeNode->getLeft());
+        cout << *(treeNode->getInfo()) << " ";
+        inorder(treeNode->getRight());
+    }
+}
+
+4. 
+void inorder(TreeNode<int>* treeNode) {
+    if (treeNode != NULL) {
+        inorder(treeNode->getLeft());
+        cout << *(treeNode->getInfo()) << " ";
+        inorder(treeNode->getRight());
+    }
+}
+
+5. 
+void inorder(TreeNode<int>* treeNode) {
+    if (treeNode != NULL) {
+        inorder(treeNode->getLeft);
+        cout << *(treeNode->getInfo()) << " ";
+        inorder(treeNode->getRight());
+    }
+}
+
+6. 
+void inorder(TreeNode<int>* treeNode) {
+    if (treeNode != NULL) {
+        inorder(treeNode->getLeft()) ;
+        cout << *(inorder->getInfo()) << " ";
+        inorder(treeNode->getRight());
+    }
+}
+
+7. 
+void inorder(TreeNode<int>* treeNode) {
+    if (treeNode != NULL) {
+        inorder(treeNode->getLeft());
+        cout << *(inorder->getInfo()) << " ";
+        inorder(treeNode->getRight());
+    }
+}
+
+8. 
+void inorder(TreeNode<int>* treeNode) {
+    if (treeNode != NULL) {
+        inorder(treeNode->getLeft());
+        cout << *(inorder->getInfo()) << " ";
+        inorder(treeNode->getRight());
+    }
+}
+
+9. 
+void inorder(TreeNode<int>* treeNode) {
+    if(treeNode != NULL) {
+        inorder(treeNode->getLeft());
+        cout << *(inorder->getInfo()) << " ";
+        inorder(treeNode->getRight());
+    }
+}
+
+10.
+void inorder(TreeNode<int>* treeNode) {
+    if (treeNode != NULL) {
+        inorder(treeNode->getLeft());
+        cout << *(treeNode->getInfo());
+        inorder(treeNode->getRight());
+    }
+}
+*/
