@@ -126,7 +126,7 @@ int main() {
              << "2. Search for a value\n"
              << "3. Display Inorder Traversal\n"
              << "4. Delete a node\n"
-             << "5. Display Postorder Traversal\n"
+             << "5. Display Preorder Traversal\n"
              << "6. Display Postorder Traversal\n"
              << "0. Exit\n"
              << "Enter your choice: ";
