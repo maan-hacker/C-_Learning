@@ -1,6 +1,5 @@
 #include <iostream>
 using namespace std;
-;
 // A node of the Binary Search Tree
 struct Node {
     int data;
@@ -47,6 +46,7 @@ bool searchNode(Node* root, int value) {
 
     return searchNode(root->right, value);
 }
+
 // Inorder: Left, Root, Right
 void inorder(Node* root) {
     if (root != nullptr) {
@@ -70,12 +70,11 @@ void preorder(Node* root) {
 // Postorder: Left, Right, Root
 void postorder(Node* root) {
     if (root != nullptr) {
-    postorder(root->left);
-    postorder(root->right);
-    cout << root->data << " ";
+        postorder(root->left);
+        postorder(root->right);
+        cout << root->data << " ";
     }
 }
-
 
 // Find the smallest node in a subtree
 Node* findMinimum(Node* root) {
@@ -210,7 +209,8 @@ int main() {
             case 0:
                 cout << "Program ended.\\n";
                 break;
-                default:
+            
+            default:
                 cout << "Invalid choice. Please try again.\\n";
         }
     } while (choice != 0);
