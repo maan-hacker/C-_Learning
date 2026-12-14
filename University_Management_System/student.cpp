@@ -61,3 +61,33 @@ void Student::displayStudent()
               << std::fixed << std::setprecision(2) << gpa
               << std::endl;
 }
+
+// Upate student name
+void Student::setName(std::string n)
+{
+    name = n;
+}
+
+// Update student age
+void Student::setAge(int a)
+{
+    age = a;
+}
+
+// Update student Department
+void Student::setDepartment(std::string dept)
+{
+    department = dept;
+}
+
+// Update student semester
+void Student::setSemester(int sem)
+{
+    semester = sem;
+}
+
+// Update student gpa
+void Student::setGPA(float grade) 
+{
+    gpa = grade;
+}

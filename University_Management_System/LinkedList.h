@@ -24,6 +24,7 @@ class LinkedList
         void displayStudents();
         void searchStudent(int id);
         void deleteStudent(int id);
+        void updateStudent(int id);
 };
 
 #endif

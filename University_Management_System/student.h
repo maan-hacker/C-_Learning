@@ -16,6 +16,7 @@ class Student
     public:
         Student(int id, std::string n, int a, std::string dept, int sem, float grade);
 
+        // GET Functions
         int getStudentID();
         std::string getName();
         int getAge();
@@ -23,6 +24,13 @@ class Student
         int getSemester();
         float getGPA();
 
+        // VOID Students
         void displayStudent();
+        void setName(std::string n);
+        void setAge(int a);
+        void setDepartment(std::string dept);
+        void setSemester(int sem);
+        void setGPA(float grade);
+        
 };
 #endif

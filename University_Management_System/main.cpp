@@ -16,7 +16,8 @@ int main()
                   << "2. View All Students\n"
                   << "3. Exit\n"
                   << "4. Search Student\n"
-                  << "5. Delete Student\n";
+                  << "5. Delete Student\n"
+                  << "6. Update Student\n";
 
         std::cout << "\nEnter your choice: ";
         std::cin >> choice;
@@ -81,6 +82,16 @@ int main()
             std::cin >> id;
 
             students.deleteStudent(id);
+        }
+
+        else if (choice == 6)
+        {
+            int id;
+
+            std::cout << "\nEnter Student ID to Update: ";
+            std::cin >> id;
+
+            students.updateStudent(id);
         }
 
         else 

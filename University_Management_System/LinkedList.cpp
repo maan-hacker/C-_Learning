@@ -113,13 +113,13 @@ void LinkedList::deleteStudent(int id)
 
     while (temp->next != nullptr) // stops on the last node
     {
-        if (temp->next->data.getStudentID() == id)
+        if (temp->next->data.getStudentID() == id) // Display the data of the next student
         {
-            Node* nodeToDelete = temp->next;
+            Node* nodeToDelete = temp->next; // place the next student in a separate node
 
-            temp->next = nodeToDelete->next;
+            temp->next = nodeToDelete->next;  // place the value ahead the student to be deleted into its place
 
-            delete nodeToDelete;
+            delete nodeToDelete; // Delete the student 
 
             std::cout << "\nStudent deleted successfully!\n";
             return;
@@ -130,4 +130,57 @@ void LinkedList::deleteStudent(int id)
 
     std::cout << "\nStudent not found!\n";
 
+}
+
+void LinkedList::updateStudent(int id)
+{
+    Node* temp = head; // temporary head
+
+    while (temp != nullptr) // to traverse each node
+    {
+        if (temp->data.getStudentID() == id) // if the id of the current student matches the passed id
+        {
+            // Declare Variables
+            std::string name, department;
+            int age, semester;
+            float gpa;
+
+            // Take input of values
+            std::cin.ignore();
+
+            std::cout << "\nEnter New Name: ";
+            std::getline(std::cin, name);
+
+            std::cout << "Enter New Age: ";
+            std::cin >> age;
+
+            std::cin.ignore();
+
+            std::cout << "Enter New Department: ";
+            std::getline(std::cin, department);
+
+            std::cout << "Enter New Semester: ";
+            std::cin >> semester;
+
+            std::cout << "Enter new GPA: ";
+            std::cin >> gpa;
+
+            // Update values by reassigning them
+            temp->data.setName(name);
+            temp->data.setAge(age);
+            temp->data.setDepartment(department);
+            temp->data.setSemester(semester);
+            temp->data.setGPA(gpa);
+
+            // Successful Message!
+            std::cout << "\nStudent updated successfully!\n";
+            return;
+        }
+
+        // Move to next node to find student if not found
+        temp = temp->next;
+    }
+
+    // Display message if student not found
+    std::cout << "\nStudent not found!\n";
 }
