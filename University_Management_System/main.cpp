@@ -1,16 +1,71 @@
 #include <iostream>
 #include "student.h"
+#include "LinkedList.h"
 
 int main() 
 {
-    Student s1(1001, "Ali Ahmed", 20, "Computer Science", 3, 3.75);
+    LinkedList students;
 
-    std::cout << "\n========== STUDENT RECORD ===========\n\n";
+    int choice;
 
-    std::cout << "ID         Name                 Age     Department"
-              << "               Semester     GPA\n";
+    do 
+    {
+        std::cout << "\n========== UNIVERSITY MANAGEMENT SYSTEM ==========\n";
 
-    s1.displayStudent();
+        std::cout << "1. Add Student\n"
+                  << "2. View All Students\n"
+                  << "3. Exit\n";
+
+        std::cout << "\nEnter your choice: ";
+        std::cin >> choice;
+
+        if (choice == 1)  // Add Student
+        {
+            int id, age, semester;
+            float gpa;
+            std::string name, department;
+
+            std::cout << "\nEnter Student ID: ";
+            std::cin >> id;
+
+            std::cout << "Enter Name: ";
+            std::cin.ignore();
+            std::getline(std::cin, name);
+
+            std::cout << "Enter Age: ";
+            std::cin >> age;
+
+            std::cin.ignore();
+
+            std::cout << "Enter Department: ";
+            std::getline(std::cin, department);
+
+            std::cout << "Enter Semester: ";
+            std::cin >> semester;
+
+            std::cout << "Enter GPA: ";
+            std::cin >> gpa;
+
+            Student s(id, name, age, department, semester, gpa);
+            students.addStudent(s);
+            std::cout << "\nStudent added successfully!\n";
+        }
+        
+        else if (choice == 2) // Display students
+        {
+            students.displayStudents();
+        }
+
+        else if (choice == 3)
+        {
+            std::cout << "\nExiting program...\n";
+        }
+
+        else 
+        {
+            std::cout << "\nInvalid choice!\n";
+        }
+    } while (choice != 3);
 
 
     return 0;
