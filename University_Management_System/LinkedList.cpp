@@ -1,6 +1,9 @@
 #include <iostream>
 #include <iomanip>
+#include <fstream>
+#include <sstream>
 #include "LinkedList.h"
+
 
 // constructor of Node struct
 Node::Node(Student s) : data(s)
@@ -183,4 +186,68 @@ void LinkedList::updateStudent(int id)
 
     // Display message if student not found
     std::cout << "\nStudent not found!\n";
+}
+
+void LinkedList::saveStudents()
+{
+    std::ofstream file("data/students.txt");
+
+    if (!file)  // to see if file works
+    {
+        std::cout << "\nError opening student file!\n";
+    }
+
+    Node* temp = head;  // temporary head
+
+    while (temp != nullptr)     // to traverse each node
+    {
+        file << temp->data.getStudentID() << "|"
+             << temp->data.getName() << "|"
+             << temp->data.getAge() << "|"
+             << temp->data.getDepartment() << "|"
+             << temp->data.getSemester() << "|"
+             << temp->data.getGPA() << "\n";
+
+        temp = temp->next;
+    }
+
+    file.close();
+}
+
+void LinkedList::loadStudents() 
+{
+    std::ifstream file("data/students.txt");
+
+    if (!file)   // to see if file works
+    {
+        return;
+    }
+
+    std::string line;
+
+    while(std::getline(file, line)) // reads full line
+    {
+        std::stringstream ss(line);
+
+        std::string id, name, age, department, semester, gpa;
+        std::getline(ss, id, '|');
+        std::getline(ss, name, '|');
+        std::getline(ss, age, '|');
+        std::getline(ss, department, '|');
+        std::getline(ss, semester, '|');
+        std::getline(ss, gpa, '|');
+
+        Student s(
+            std::stoi(id),
+            name,
+            std::stoi(age),
+            department,
+            std::stoi(semester),
+            std::stof(gpa)
+        );
+
+        addStudent(s);
+    }
+
+    file.close();
 }

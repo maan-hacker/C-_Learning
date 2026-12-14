@@ -5,6 +5,7 @@
 int main() 
 {
     LinkedList students;
+    students.loadStudents();
 
     int choice;
 
@@ -51,6 +52,7 @@ int main()
 
             Student s(id, name, age, department, semester, gpa);
             students.addStudent(s);
+            students.saveStudents();    
             std::cout << "\nStudent added successfully!\n";
         }
         
@@ -59,12 +61,13 @@ int main()
             students.displayStudents();
         }
 
-        else if (choice == 3)
+        else if (choice == 3) // Exiting Program
         {
+            students.saveStudents();
             std::cout << "\nExiting program...\n";
         }
 
-        else if (choice == 4)
+        else if (choice == 4) // To search students by ID
         {
             int id;
 
@@ -74,7 +77,7 @@ int main()
             students.searchStudent(id);
         }
 
-        else if (choice == 5)
+        else if (choice == 5)  // To delete students by ID
         {
             int id;
 
@@ -82,9 +85,10 @@ int main()
             std::cin >> id;
 
             students.deleteStudent(id);
+            students.saveStudents();
         }
 
-        else if (choice == 6)
+        else if (choice == 6)  // To update students by ID
         {
             int id;
 
@@ -92,6 +96,7 @@ int main()
             std::cin >> id;
 
             students.updateStudent(id);
+            students.saveStudents();
         }
 
         else 
