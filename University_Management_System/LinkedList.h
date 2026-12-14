@@ -27,6 +27,9 @@ class LinkedList
         void updateStudent(int id);
         void saveStudents();
         void loadStudents();
+        void sortByID();
+        void sortByName();
+        void sortByGPA();
 };
 
 #endif

@@ -18,7 +18,10 @@ int main()
                   << "3. Exit\n"
                   << "4. Search Student\n"
                   << "5. Delete Student\n"
-                  << "6. Update Student\n";
+                  << "6. Update Student\n"
+                  << "7. Sort Students by ID\n"
+                  << "8. Sort Students by Name\n"
+                  << "9. Sort Students by GPA\n";
 
         std::cout << "\nEnter your choice: ";
         std::cin >> choice;
@@ -97,6 +100,24 @@ int main()
 
             students.updateStudent(id);
             students.saveStudents();
+        }
+
+        else if (choice == 7)  // Sort By ID & Display
+        {
+            students.sortByID();
+            students.displayStudents();
+        }
+
+        else if (choice == 8) // sort students by name & display
+        {
+            students.sortByName();
+            students.displayStudents();
+        }
+
+        else if (choice == 9)  // sort students by gpa & display them
+        {
+            students.sortByGPA();
+            students.displayStudents();
         }
 
         else 

@@ -251,3 +251,65 @@ void LinkedList::loadStudents()
 
     file.close();
 }
+
+void LinkedList::sortByID() 
+{
+    if (head == nullptr)  // returns if there is no node
+        return;
+
+    for (Node* i = head; i->next != nullptr; i = i->next)
+    {
+        for (Node* j = head; j->next != nullptr; j = j->next)
+        {
+            if (j->data.getStudentID() > j->next->data.getStudentID())   
+            {
+                Student temp = j->data;
+                j->data = j->next->data;
+                j->next->data = temp;
+            }
+        }
+    }
+
+    std::cout << "\nStudents sorted by ID!\n";
+}
+
+void LinkedList::sortByName()
+{
+    if (head == nullptr)
+        return;
+
+    for (Node* i = head; i->next != nullptr; i = i->next)
+    {
+        for (Node* j = head; j->next != nullptr; j = j->next)
+        {
+            if (j->data.getName() > j->next->data.getName())
+            {
+                Student temp = j->data;
+                j->data = j->next->data;
+                j->next->data = temp;
+            }
+        }
+    }
+
+    std::cout << "\nStudents sorted by Name!\n";
+}
+
+void LinkedList::sortByGPA()
+{
+    if (head == nullptr)  // return if none node is present
+        return;
+
+    for (Node* i = head; i->next != nullptr; i = i->next)
+    {
+        for (Node* j = head; j->next != nullptr; j = j->next)
+        {
+            if (j->data.getGPA() < j->next->data.getGPA())
+            {
+                Student temp = j->data;
+                j->data = j->next->data;
+                j->next->data = temp;
+            }
+        }
+    }
+    std::cout << "\nStudents sorted by GPA!\n";
+}
