@@ -14,7 +14,9 @@ int main()
 
         std::cout << "1. Add Student\n"
                   << "2. View All Students\n"
-                  << "3. Exit\n";
+                  << "3. Exit\n"
+                  << "4. Search Student\n"
+                  << "5. Delete Student\n";
 
         std::cout << "\nEnter your choice: ";
         std::cin >> choice;
@@ -59,6 +61,26 @@ int main()
         else if (choice == 3)
         {
             std::cout << "\nExiting program...\n";
+        }
+
+        else if (choice == 4)
+        {
+            int id;
+
+            std::cout << "\nEnter Student ID to Search: ";
+            std::cin >> id;
+
+            students.searchStudent(id);
+        }
+
+        else if (choice == 5)
+        {
+            int id;
+
+            std::cout << "\nEnter Student ID to delete: ";
+            std::cin >> id;
+
+            students.deleteStudent(id);
         }
 
         else 

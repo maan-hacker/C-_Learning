@@ -61,3 +61,73 @@ void LinkedList::displayStudents()
         temp = temp->next;  // moves on to the next node
     }
 }
+
+// Search Student by ID
+void LinkedList::searchStudent(int id)
+{
+    Node* temp = head; // temporary head
+
+    while (temp != nullptr)  // traverse till end
+    {
+        if (temp->data.getStudentID() == id)  // if any student id matches with the passed one
+        {
+            std::cout << "\nStudent Found!\n\n";
+
+            std::cout << std::left
+                      << std::setw(10) << "ID"
+                      << std::setw(22) << "Name"
+                      << std::setw(8) << "Age"
+                      << std::setw(25) << "Department"
+                      << std::setw(12) << "Semester"
+                      << "GPA\n";
+
+            temp->data.displayStudent();
+
+            return;
+        }
+
+        temp = temp->next; // move on to the next node if student not found
+    }
+}
+
+void LinkedList::deleteStudent(int id)
+{
+    if (head == nullptr)  // if no node exists | if not student exists
+    {
+        std::cout << "\nNo student records available.\n";
+        return;
+    }
+
+    if (head->data.getStudentID() == id) // if student is found at head node
+    {
+        Node* temp = head; // temporary node
+        head = head->next; // move the head one node ahead
+
+        delete temp;  // delete the former head
+
+        std::cout << "\nStudent deleted successfully!\n";
+        return;
+    }
+
+    Node* temp = head; // temporary head
+
+    while (temp->next != nullptr) // stops on the last node
+    {
+        if (temp->next->data.getStudentID() == id)
+        {
+            Node* nodeToDelete = temp->next;
+
+            temp->next = nodeToDelete->next;
+
+            delete nodeToDelete;
+
+            std::cout << "\nStudent deleted successfully!\n";
+            return;
+        }
+
+        temp = temp->next;
+    }
+
+    std::cout << "\nStudent not found!\n";
+
+}
