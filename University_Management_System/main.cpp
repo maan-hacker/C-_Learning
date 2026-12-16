@@ -1,10 +1,12 @@
 #include <iostream>
 #include "student.h"
 #include "LinkedList.h"
+#include "Stack.h"
 
 int main() 
 {
     LinkedList students;
+    Stack undoStack;
     students.loadStudents();
 
     int choice;
@@ -14,14 +16,15 @@ int main()
         std::cout << "\n========== UNIVERSITY MANAGEMENT SYSTEM ==========\n";
 
         std::cout << "1. Add Student\n"
-                  << "2. View All Students\n"
-                  << "3. Exit\n"
-                  << "4. Search Student\n"
-                  << "5. Delete Student\n"
-                  << "6. Update Student\n"
-                  << "7. Sort Students by ID\n"
-                  << "8. Sort Students by Name\n"
-                  << "9. Sort Students by GPA\n";
+            << "2. View All Students\n"
+            << "3. Exit\n"
+            << "4. Search Student\n"
+            << "5. Delete Student\n"
+            << "6. Update Student\n"
+            << "7. Sort Students by ID\n"
+            << "8. Sort Students by Name\n"
+            << "9. Sort Students by GPA\n"
+            << "10. Undo Last Student Addition\n";
 
         std::cout << "\nEnter your choice: ";
         std::cin >> choice;
@@ -56,6 +59,7 @@ int main()
             Student s(id, name, age, department, semester, gpa);
             students.addStudent(s);
             students.saveStudents();    
+            undoStack.push(id); // push the student ID onto the stack
             std::cout << "\nStudent added successfully!\n";
         }
         
@@ -118,6 +122,21 @@ int main()
         {
             students.sortByGPA();
             students.displayStudents();
+        }
+
+        else if (choice == 10) // undo addition of last student
+        {
+            int id;
+
+            if (undoStack.pop(id)) {
+                if (students.studentExists(id)) {
+                    students.deleteStudent(id);
+                    std::cout << "Last student addition undone.\n";
+                }
+            }
+            else {
+                std::cout << "No student addition to undo.\n";
+            }
         }
 
         else 

@@ -30,6 +30,8 @@ class LinkedList
         void sortByID();
         void sortByName();
         void sortByGPA();
+
+        bool studentExists(int id); 
 };
 
 #endif

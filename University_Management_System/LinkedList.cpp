@@ -9,6 +9,8 @@
 Node::Node(Student s) : data(s)
 {
     next = nullptr;
+
+
 }
 
 // Constructor of LinkedList class
@@ -312,4 +314,18 @@ void LinkedList::sortByGPA()
         }
     }
     std::cout << "\nStudents sorted by GPA!\n";
+}
+
+bool LinkedList::studentExists(int id) {
+    Node* temp = head; // temporary head
+
+    while (temp != nullptr) // to traverse each node
+    {
+        if (temp->data.getStudentID() == id) 
+        {
+            return true;
+        }
+    }
+
+    return false;
 }
