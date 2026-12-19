@@ -141,11 +141,13 @@
   <ItemGroup>
     <ClCompile Include="..\..\University_Management_System\LinkedList.cpp" />
     <ClCompile Include="..\..\University_Management_System\main.cpp" />
+    <ClCompile Include="..\..\University_Management_System\Queue.cpp" />
     <ClCompile Include="..\..\University_Management_System\Stack.cpp" />
     <ClCompile Include="..\..\University_Management_System\student.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\University_Management_System\LinkedList.h" />
+    <ClInclude Include="..\..\University_Management_System\Queue.h" />
     <ClInclude Include="..\..\University_Management_System\Stack.h" />
     <ClInclude Include="..\..\University_Management_System\student.h" />
   </ItemGroup>
