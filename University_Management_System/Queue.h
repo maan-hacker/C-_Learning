@@ -1,27 +1,30 @@
 #ifndef QUEUE_H
 #define QUEUE_H
 
-struct QueueNode {
-	int studentID;
+#include "student.h"
+
+struct QueueNode {   // Node to be used for Queue
+	Student data;
 	QueueNode* next;
 
-	QueueNode(int id); // Constructor
+	QueueNode(Student s);  // Constructor
 };
 
 class Queue {
-private:
-	QueueNode* front;
-	QueueNode* rear;
+	private:
+		QueueNode* front;
+		QueueNode* rear;
 
-public:
-	Queue(); // Constructor
+	public:
+		Queue(); // Constructor
+		
+		// Operations
+		void enqueue(Student s);
+		bool dequeue(Student& s);
+		bool isEmpty() const;
+		void display() const;
 
-	void enqueue(int id); // Add a student ID to the queue
-	bool dequeue(int& id); // Remove a student ID from the queue
-	bool isEmpty() const; // Check if the queue is empty
-	void display() const;
-
-	~Queue(); // Destructor
+		~Queue();  // Destructor
 };
 
 

@@ -2,21 +2,24 @@
 #include "Queue.h"
 
 // Constructor for QueueNode
-QueueNode::QueueNode(int id) {
-	studentID = id;
+QueueNode::QueueNode(Student s) : data(s) 
+{
 	next = nullptr;
 }
 
-Queue::Queue() { // Constructor for Queue
-	front = nullptr;
-	rear = nullptr;
+// Constructor for Queue
+Queue::Queue() 
+{
+	front = rear = nullptr;
 }
 
-void Queue::enqueue(int id) // To insert to queue
+// Insert a student into the queue
+void Queue::enqueue(Student s)
 {
-	QueueNode* newNode = new QueueNode(id);
+	QueueNode* newNode = new QueueNode(s);
 
-	if (rear == nullptr) {
+	if (rear == nullptr)
+	{
 		front = newNode;
 		rear = newNode;
 	}
@@ -25,78 +28,63 @@ void Queue::enqueue(int id) // To insert to queue
 		rear = newNode;
 	}
 
-	std::cout << id << " added to enrollment queue.\n";
+	std::cout << "Enrollment request added for Student ID: " 
+			  << s.getStudentID() << "\n";
 }
 
-bool Queue::dequeue(int& id) {
-	if (front == nullptr) {
-		return false;
-	}
+// Remove a student from the Queue
+bool Queue::dequeue(Student& s) 
+{
+	if (front == nullptr) return false;
 
-	QueueNode* temp = front; // temporary front
-	
-	id = front->studentID;
+	QueueNode* temp = front;
+
+	s = front->data;
 	front = front->next;
 
-	if (front == nullptr) {
+	if (front == nullptr)
+	{
 		rear = nullptr;
 	}
 
 	delete temp;
-
-	return true;
+	true;
 }
 
-// To Check if queue is empty
-bool Queue::isEmpty() const 
+// Check whether queue is empty
+bool Queue::isEmpty() const
 {
 	return front == nullptr;
 }
 
-/*
-bool Queue::isEmpty() {
-	if (front == nullptr) { // if front empty, then queue empty
-		std::cout << "Enrollment queue is empty.\n";
-		return;
-	}
-
-	QueueNode* temp = front; // temporary front
-
-	std::cout << "\nEntrollment Queue: \n";
-
-	while (temp != nullptr) {
-		std::cout << temp->studentID << "\n";
-		temp = temp->next;
-	}
-}*/
-
-// To Display Queue
+// Display pending enrollment requests
 void Queue::display() const
 {
-	if (isEmpty()) 
+	if (isEmpty())
 	{
-		std::cout << "Enrollment queue is empty.\n";
+		std::cout << "\nEnrollment queue is empty.\n";
 		return;
 	}
 
 	QueueNode* temp = front;
 
-	std::cout << "\nEnrollment Queue: \n";
-
-	while (temp != nullptr) 
+	std::cout << "\nPending Enrollment Requests:\n";
+	while (temp != nullptr)
 	{
-		std::cout << temp->studentID << "\n";
+		std::cout << "Student ID: " << temp->data.getStudentID() << "\n";
 		temp = temp->next;
 	}
 }
 
-Queue::~Queue() {
-	while (front != nullptr) {
+// Destructor
+Queue::~Queue()
+{
+	while (front != nullptr)
+	{
 		QueueNode* temp = front;
-		front = front->next; // move to the next
+		front = front->next;
 		delete temp;
 	}
 
 	rear = nullptr;
 }
-
