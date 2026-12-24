@@ -47,10 +47,17 @@ bool Queue::dequeue(int& id) {
 	return true;
 }
 
+// To Check if queue is empty
+bool Queue::isEmpty() const 
+{
+	return front == nullptr;
+}
+
+/*
 bool Queue::isEmpty() {
 	if (front == nullptr) { // if front empty, then queue empty
 		std::cout << "Enrollment queue is empty.\n";
-		return;;
+		return;
 	}
 
 	QueueNode* temp = front; // temporary front
@@ -58,6 +65,26 @@ bool Queue::isEmpty() {
 	std::cout << "\nEntrollment Queue: \n";
 
 	while (temp != nullptr) {
+		std::cout << temp->studentID << "\n";
+		temp = temp->next;
+	}
+}*/
+
+// To Display Queue
+void Queue::display() const
+{
+	if (isEmpty()) 
+	{
+		std::cout << "Enrollment queue is empty.\n";
+		return;
+	}
+
+	QueueNode* temp = front;
+
+	std::cout << "\nEnrollment Queue: \n";
+
+	while (temp != nullptr) 
+	{
 		std::cout << temp->studentID << "\n";
 		temp = temp->next;
 	}

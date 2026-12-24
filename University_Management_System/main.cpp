@@ -2,11 +2,14 @@
 #include "student.h"
 #include "LinkedList.h"
 #include "Stack.h"
+#include "Queue.h"
 
 int main() 
 {
     LinkedList students;
     Stack undoStack;
+    Queue enrollmentQueue;
+
     students.loadStudents();
 
     int choice;
@@ -24,7 +27,12 @@ int main()
             << "7. Sort Students by ID\n"
             << "8. Sort Students by Name\n"
             << "9. Sort Students by GPA\n"
-            << "10. Undo Last Student Addition\n";
+            << "10. Undo Last Student Addition\n"
+            << "11. Add Enrollment Request\n"
+            << "12. Process Enrollment Request\n"
+            << "13. Display Enrollment Queue\n"
+            << "14. Binary Search Student by ID\n"
+            << "15. Count Students (Recursion)";
 
         std::cout << "\nEnter your choice: ";
         std::cin >> choice;
@@ -137,6 +145,51 @@ int main()
             else {
                 std::cout << "No student addition to undo.\n";
             }
+        }
+
+        else if (choice == 11) // Add Enrollment Request
+        {
+            int id;
+
+            std::cout << "\nEnter Student ID for Enrollment: ";
+            std::cin >> id;
+
+            enrollmentQueue.enqueue(id);
+        }
+
+        else if (choice == 12) // Process Enrollment Request
+        {
+            int id;
+
+            if (enrollmentQueue.dequeue(id))
+            {
+                std::cout << "\nEnrollment request processed for STudent ID: "
+                          << id << "\n";
+            }
+            else 
+            {
+                std::cout << "\nNo enrollment requests available.\n";
+            }
+        }
+
+        else if (choice == 13) // Display Enrollment Queue
+        {
+            enrollmentQueue.display();
+        }
+
+        else if (choice == 14) // Binary Search of Students
+        {
+            int id;
+            
+            std::cout << "\nEnter Student ID to Search: ";
+            std::cin >> id;
+
+            students.binarySearch(id);
+        }
+
+        else if (choice == 15) // Count total students in linked list
+        {
+            std::cout << "\nTotal Students: " << students.countStudents() << "\n";
         }
 
         else 

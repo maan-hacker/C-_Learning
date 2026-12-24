@@ -16,6 +16,7 @@ class LinkedList
 {
     private:
         Node* head;
+        int countNodesRecursive(Node* current);
 
     public:
         LinkedList();
@@ -32,6 +33,8 @@ class LinkedList
         void sortByGPA();
 
         bool studentExists(int id); 
+        void binarySearch(int id);
+        int countStudents();
 };
 
 #endif

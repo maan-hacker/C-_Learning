@@ -329,3 +329,67 @@ bool LinkedList::studentExists(int id) {
 
     return false;
 }
+
+void LinkedList::binarySearch(int id)
+{
+    // First, sort students by ID
+    sortByID();
+
+    int size = 0;
+    Node* temp = head;
+
+    // Count total Nodes
+    while (temp != nullptr)
+    {
+        size++;
+        temp = temp->next;
+    }
+
+    int low = 0;
+    int high = size - 1;
+
+    while (low <= high)
+    {
+        int mid = low + (high - low) / 2;
+
+        temp = head;
+
+        // Reach the middle node
+        for (int i = 0; i < mid; i++)
+        {
+            temp = temp->next;
+        }
+
+        int currentID = temp->data.getStudentID();
+
+        if (currentID == id)
+        {
+            std::cout << "\nStudent Found!\n\n";
+
+            temp->data.displayStudent();
+            return;
+        }
+        else if (currentID < id) 
+        {
+            low = mid + 1;
+        }
+        else
+        {
+            high = mid = 1;
+        }
+    }
+
+    std::cout << "\nStudent not found!\n";
+}
+
+int LinkedList::countNodesRecursive(Node* current)
+{
+    if (current == nullptr) return 0;
+
+    return 1 + countNodesRecursive(current->next);
+}
+
+int LinkedList::countStudents()
+{
+    return countNodesRecursive(head);
+}
