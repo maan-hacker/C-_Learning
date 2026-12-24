@@ -325,6 +325,7 @@ bool LinkedList::studentExists(int id) {
         {
             return true;
         }
+        temp = temp->next;
     }
 
     return false;
@@ -375,7 +376,7 @@ void LinkedList::binarySearch(int id)
         }
         else
         {
-            high = mid = 1;
+            high = mid - 1;
         }
     }
 
