@@ -17,6 +17,7 @@ public:
 
 	void push(int value); // Push a value onto the stack
 	bool pop(int& value); // Pop a value from the stack
+	void remove(int value);
 	bool isEmpty();
 	void display();
 

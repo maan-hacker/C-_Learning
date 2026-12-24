@@ -58,6 +58,30 @@ void Stack::display() {
 	}
 }
 
+// Remove the id from of the stack if the student is deleted from the file
+void Stack::remove(int value)
+{
+	StackNode* current = top;
+	StackNode* previous = nullptr;
+
+	while (current != nullptr)
+	{
+		if (current->data == value)
+		{
+			if (previous == nullptr)
+				top = current->next;
+			else 
+				previous->next = current->next;
+
+			delete current;
+			return;
+		}
+
+		previous = current;
+		current = current->next;
+	}
+}
+
 // Destructor 
 Stack::~Stack() {
 	while (top != nullptr) {

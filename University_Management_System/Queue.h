@@ -23,6 +23,10 @@ class Queue {
 		bool dequeue(Student& s);
 		bool isEmpty() const;
 		void display() const;
+		bool requestExists(int id) const;
+		
+		void saveRequests();
+		void loadRequests();
 
 		~Queue();  // Destructor
 };

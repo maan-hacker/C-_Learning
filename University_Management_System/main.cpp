@@ -12,9 +12,10 @@ int main()
     Queue enrollmentQueue;
 
     students.loadStudents();
+    enrollmentQueue.loadRequests();
 
     Menu menu(students, undoStack, enrollmentQueue);
     menu.run();
-    
+
     return 0;
 }
