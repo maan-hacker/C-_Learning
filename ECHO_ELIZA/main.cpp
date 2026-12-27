@@ -230,7 +230,14 @@ int main()
         string pattern = recognizePattern(words);
         string response;
 
-        if (pattern != "unknown_pattern")
+        if (pattern == "i_am")
+        {
+            string variable = extractVariable(words, 2);
+
+            response = "You mentioned that you are " + variable + ". What interests you about it?";
+        }
+
+        else if (pattern != "unknown_pattern")
         {
             response = generatePatternResponse(pattern);
         }
