@@ -35,6 +35,53 @@ vector<string> tokenize(string input)
     return tokens;
 }
 
+// Transform pronouns in the sentence
+vector<string> transformPronouns(vector<string> tokens)
+{
+    for (string& word : tokens)
+    {
+        if (word == "i")
+            word = "you";
+
+        else if (word == "me")
+            word = "you";
+
+        else if (word == "my")
+            word = "your";
+
+        else if (word == "am")
+            word = "are";
+
+        else if (word == "you")
+            word = "I";
+        else if (word == "your")
+            word = "my";
+        else if (word == "we")
+            word = "you";
+        else if (word == "our")
+            word = "your";
+    }
+
+    return tokens;
+}
+
+// Construct sentence using transformed pronouns
+string reconstructionSentence (vector<string> tokens)
+{
+    string sentence;
+
+    for (const string& word : tokens)
+    {
+        if (!sentence.empty())
+            sentence += " ";
+
+        sentence += word;
+    }
+
+    return sentence;
+}
+
+
 // Node
 struct Keyword
 {
