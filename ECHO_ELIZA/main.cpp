@@ -2,9 +2,11 @@
 #include <string>
 #include <algorithm>
 #include <sstream>
+#include <fstream>
 #include <vector>
 #include <cctype>
 #include <random>
+
 
 using namespace std;
 
@@ -102,50 +104,62 @@ struct ConversationRule
 // to load conversation rules 
 vector<ConversationRule> loadRules()
 {
-    vector<ConversationRule> rules = 
+    vector<ConversationRule> rules;
+
+    ifstream file("data/rules.txt");
+
+    if (!file.is_open())
     {
-        {  // 1st conversation rule
-            "sad",
-            "Emotion",
-            {
-                "What is making you feel sad?",
-                "Would you like to talk about it?",
-                "Can you tell me more?"
-            },
-            3
-        },
+        cerr << "Error: Could not open rules.txt\n";
+        return rules;
+    }
 
-        {  // 2nd conversation rule
-            "happy",
-            "Emotion",
-            {
-                "What made you happy?",
-                "Tell me more about that.",
-                "What was the best part?"
-            },
-            3
-        },
+    string line;
 
-        {  // 3rd conversation rule
-            "mother",
-            "Family",
-            {
-                "Tell me more about your mother.",
-                "How would you describe your relationship?"
-            },
-            2
-        },
+    while (getline(file, line))
+    {
+        if (line.empty())
+            continue;
 
-        {
-            "programming",
-            "Technology",
-            {
-                "What are you currently programming?",
-                "What interests you about programming?"
-            },
-            1
+        stringstream ss(line);
+
+        ConversationRule rule;
+
+        string priority;
+        string responses;
+
+        getline(ss, rule.keyword, '|');
+        getline(ss, rule.category, '|');
+        getline(ss, priority, '|');
+        getline(ss, responses);                // tile \n
+
+        try {
+            rule.priority = stoi(priority);
         }
-    };
+        catch (const invalid_argument&)
+        {
+            continue;
+        }
+        catch (const out_of_range&)
+        {
+            continue;
+        }
+
+        stringstream responseStream(responses);
+        string response;
+
+        while (getline(responseStream, response, ';'))
+        {
+            if (!response.empty())
+            {
+                rule.responses.push_back(response);
+            }
+        }
+
+        rules.push_back(rule);
+    }
+
+    file.close();
 
     return rules;
 }

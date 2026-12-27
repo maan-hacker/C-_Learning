@@ -1,0 +1,7 @@
+sad|Emotion|3|What is making you feel sad?;Would you like to talk about it?;Can you tell me more?
+happy|Emotion|3|What made you happy?;Tell me more about that.;What was the best part?
+angry|Emotion|3|What's bothering you?;Would you like to talk about it?
+mother|Family|2|Tell me more about your mother.;How would you describe your relationship?
+father|Family|2|Tell me more about your father.;How would you describe your relationship?
+programming|Technology|1|What are you currently programming?;What interests you about programming?
+computer|Technology|1|What do you find interesting about computers?;Tell me about your technical interests.
