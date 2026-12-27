@@ -82,13 +82,117 @@ string reconstructionSentence (vector<string> tokens)
 }
 
 
-// Node
+// Node of keyword
 struct Keyword
 {
     string word;
     string category;
     int priority;
 };
+
+// node of rule
+struct ConversationRule
+{
+    string keyword;
+    string category;
+    vector<string> responses;
+    int priority;
+};
+
+// to load conversation rules 
+vector<ConversationRule> loadRules()
+{
+    vector<ConversationRule> rules = 
+    {
+        {  // 1st conversation rule
+            "sad",
+            "Emotion",
+            {
+                "What is making you feel sad?",
+                "Would you like to talk about it?",
+                "Can you tell me more?"
+            },
+            3
+        },
+
+        {  // 2nd conversation rule
+            "happy",
+            "Emotion",
+            {
+                "What made you happy?",
+                "Tell me more about that.",
+                "What was the best part?"
+            },
+            3
+        },
+
+        {  // 3rd conversation rule
+            "mother",
+            "Family",
+            {
+                "Tell me more about your mother.",
+                "How would you describe your relationship?"
+            },
+            2
+        },
+
+        {
+            "programming",
+            "Technology",
+            {
+                "What are you currently programming?",
+                "What interests you about programming?"
+            },
+            1
+        }
+    };
+
+    return rules;
+}
+
+// To find matching rules
+ConversationRule findMatchingRule( vector<string> tokens, vector<ConversationRule> rules)
+{
+    ConversationRule bestMatch = {
+        "",
+        "Unknown",
+        {},
+        0
+    };
+
+    for (const string& word : tokens)
+    {
+        for (const ConversationRule& rule : rules)
+        {
+            if (word == rule.keyword)
+            {
+                if (rule.priority > bestMatch.priority)
+                {
+                    bestMatch = rule;
+                }
+            }
+        }
+    }
+
+    return bestMatch;
+}
+
+// Generates response by selecting one rule from the numerous rules belonging to a new keyword.
+string selectRuleResponse(ConversationRule rule)
+{
+    if (rule.responses.empty())
+    {
+        return "I see. Tell me more.";
+    }
+
+    static random_device rd;
+    static mt19937 gen(rd());
+
+    uniform_int_distribution<int> dist(0, static_cast<int>(rule.responses.size()) - 1);
+
+    return rule.responses[dist(gen)];
+}
+
 
 // Recognize sentence structure
 string recognizePattern(vector<string> tokens)
@@ -274,27 +378,14 @@ int main()
 
         vector<string> words = tokenize(input);
 
-        string pattern = recognizePattern(words);
-        string response;
+        vector<ConversationRule> rules = loadRules();
 
-        if (pattern == "i_am")
-        {
-            string variable = extractVariable(words, 2);
+        ConversationRule matchedRule = findMatchingRule(words, rules);
 
-            response = "You mentioned that you are " + variable + ". What interests you about it?";
-        }
+        string response = selectRuleResponse(matchedRule);
 
-        else if (pattern != "unknown_pattern")
-        {
-            response = generatePatternResponse(pattern);
-        }
-        else 
-        {
-            Keyword recognized = recognizeKeyword(words);
-            response = generateResponse(recognized);
-        }
-        
         cout << "\nEcho: " << response << endl;
+
     }
 
     return 0;
